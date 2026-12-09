@@ -1,0 +1,21 @@
+{
+  "name": "appeig-events",
+  "private": true,
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,client -c blue,green \"npm -w server run dev\" \"npm -w client run dev\"",
+    "test": "npm -w server test",
+    "typecheck": "npm -w server run typecheck && npm -w client run typecheck"
+  },
+  "config": {
+    "mongodbMemoryServer": {
+      "version": "7.0.14"
+    }
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.5"
+  }
+}
