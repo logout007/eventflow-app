@@ -71,11 +71,13 @@ export async function listMyRegistrations(attendeeId: string) {
 }
 
 export async function listAttendees(organizerId: string, eventId: string) {
-  if (!(await Event.exists({ _id: eventId, organizerId }))) throw notFound('Event');
+  const event = await Event.findOne({ _id: eventId, organizerId }, 'timeZone title');
+  if (!event) throw notFound('Event');
   const registrations = await Registration.find({ eventId, status: 'active' })
     .sort({ registeredAt: 1 })
     .populate<{ attendeeId: { name: string; email: string } | null }>('attendeeId', 'name email');
-  return registrations
+  const attendees = registrations
     .filter((r): r is typeof r & { attendeeId: { name: string; email: string } } => Boolean(r.attendeeId))
     .map((r) => ({ name: r.attendeeId.name, email: r.attendeeId.email, registeredAt: r.registeredAt.toISOString() }));
+  return { attendees, timeZone: event.timeZone, eventTitle: event.title };
 }

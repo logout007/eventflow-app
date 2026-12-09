@@ -165,6 +165,7 @@ describe('registration views', () => {
 
     const res = await request(server).get(`/api/organizer/events/${event.id}/attendees`).set('Cookie', cookieFor(a));
     expect(res.status).toBe(200);
+    expect(res.body.timeZone).toBe(event.timeZone);
     expect(res.body.attendees).toHaveLength(1);
     expect(res.body.attendees[0]).toMatchObject({ name: 'Ada', email: ada.email });
     expect(Date.parse(res.body.attendees[0].registeredAt)).not.toBeNaN();

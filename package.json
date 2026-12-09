@@ -1,5 +1,5 @@
 {
-  "name": "appeig-events",
+  "name": "appening-events",
   "private": true,
   "workspaces": [
     "server",

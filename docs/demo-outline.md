@@ -82,7 +82,7 @@ Each scene has **Do** (what to click or type) and **Say** (what to say). Read th
    npm -w server test -- race --reporter=verbose
    ```
 6. It takes about 15 seconds. Show the 10 green lines, such as `capacity 5, 50 at once (run 1): never overbooks`, and `Tests 10 passed`.
-7. Optionally run `npm test` to show all 65 tests passing.
+7. Optionally run `npm test` to show all 66 tests passing.
 
 **Say:**
 - "The hard part is the last place. If two people press Register at the same moment, a naive 'count, then insert' lets both through."

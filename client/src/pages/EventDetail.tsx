@@ -49,7 +49,7 @@ function RegistrationAction({ event }: { event: EventItem }) {
   if (event.status === 'canceled' && event.myRegistration) {
     return (
       <Alert color="red" variant="light">
-        This event has been canceled. Your registration is no longer active.
+        This event has been canceled.
       </Alert>
     );
   }

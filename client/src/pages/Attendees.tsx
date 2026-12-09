@@ -1,7 +1,7 @@
 import { Anchor, Table, Title } from '@mantine/core';
 import { useQuery } from '@tanstack/react-query';
 import { Link, useParams } from 'react-router-dom';
-import { apiFetch } from '../api';
+import { apiFetch, formatEventTime } from '../api';
 import { QueryState } from '../QueryState';
 
 interface Attendee {
@@ -10,11 +10,17 @@ interface Attendee {
   registeredAt: string;
 }
 
+interface AttendeesResponse {
+  attendees: Attendee[];
+  timeZone: string;
+  eventTitle: string;
+}
+
 export function Attendees() {
   const { id = '' } = useParams();
   const query = useQuery({
     queryKey: ['attendees', id],
-    queryFn: async () => (await apiFetch<{ attendees: Attendee[] }>(`/organizer/events/${id}/attendees`)).attendees,
+    queryFn: () => apiFetch<AttendeesResponse>(`/organizer/events/${id}/attendees`),
   });
 
   return (
@@ -23,10 +29,10 @@ export function Attendees() {
         ← Back to dashboard
       </Anchor>
       <Title order={2} my="md">
-        Attendees
+        {query.data ? `Attendees — ${query.data.eventTitle}` : 'Attendees'}
       </Title>
-      <QueryState query={query} isEmpty={(a) => a.length === 0} empty="No registrations yet.">
-        {(attendees) => (
+      <QueryState query={query} isEmpty={(d) => d.attendees.length === 0} empty="No registrations yet.">
+        {(data) => (
           <Table.ScrollContainer minWidth={520}>
             <Table striped>
               <Table.Thead>
@@ -37,11 +43,11 @@ export function Attendees() {
                 </Table.Tr>
               </Table.Thead>
               <Table.Tbody>
-                {attendees.map((a) => (
+                {data.attendees.map((a) => (
                   <Table.Tr key={a.email}>
                     <Table.Td>{a.name}</Table.Td>
                     <Table.Td>{a.email}</Table.Td>
-                    <Table.Td>{new Date(a.registeredAt).toLocaleString()}</Table.Td>
+                    <Table.Td>{formatEventTime(a.registeredAt, data.timeZone)}</Table.Td>
                   </Table.Tr>
                 ))}
               </Table.Tbody>

@@ -74,5 +74,5 @@ api.get('/me/registrations', attendee, async (req, res) => {
 });
 
 api.get('/organizer/events/:id/attendees', organizer, async (req, res) => {
-  res.json({ attendees: await listAttendees(req.user!.id, String(req.params.id)) });
+  res.json(await listAttendees(req.user!.id, String(req.params.id)));
 });

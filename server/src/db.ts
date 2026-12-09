@@ -10,7 +10,7 @@ let replSet: MongoMemoryReplSet | undefined;
 export async function startDb(): Promise<string> {
   if (process.env.MONGODB_URI) return process.env.MONGODB_URI;
   replSet = await MongoMemoryReplSet.create({ replSet: { count: 1 } });
-  return replSet.getUri('appeig');
+  return replSet.getUri('appening');
 }
 
 export async function stopDb(): Promise<void> {
