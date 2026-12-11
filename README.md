@@ -53,6 +53,7 @@ Seeded events include published upcoming events in `Asia/Kolkata` and `America/N
 ```bash
 npm test          # server tests (Vitest + supertest against a real in-memory MongoDB replica set)
 npm run typecheck # TypeScript for server and client
+npm run verify    # typecheck + server tests + production client build
 ```
 
 The 66 tests cover:
@@ -81,6 +82,12 @@ client/src
   pages/             EventList, EventDetail, Login, MyRegistrations,
                      OrganizerDashboard, EventEditor, Attendees
 docs/DECISIONS.md    data model, key decisions, assumptions, trade-offs, done / not done
+AGENTS.md            shared AI agent instructions, invariants, and guardrails
+CLAUDE.md            Claude Code entry point (@AGENTS.md)
+.claude/
+  rules/             path-scoped guardrails (server invariants, client conventions, testing)
+  settings.json      tool/file permission guardrails (blocks .env access & destructive git/shell ops)
+  launch.json        local preview server config
 ```
 
 ## Auth is a documented shortcut
@@ -104,6 +111,7 @@ I built this with Claude Code as a pair programmer:
 
 - **Brainstorming and design:** Claude drafted the design and a step-by-step plan, which two independent AI review passes then critiqued (race conditions, time-zone pitfalls, native-module installs on Windows, and so on).
 - **Implementation:** Claude wrote the server test-first (each test was watched failing before the code existed) and wrote the client pages.
+- **Agent instructions & guardrails:** Repository invariants, path-scoped rules, and verification checks are codified in `AGENTS.md`, `CLAUDE.md`, `.claude/rules/`, and `.claude/settings.json` (`npm run verify`).
 - **My role:** I reviewed the design decisions and verified behavior in the browser and through the test suite.
 
 I can explain, debug and change any part of it; the trickiest part, the race-safe registration, is in `server/src/services/registrations.ts` and is explained in `docs/DECISIONS.md`. No confidential data or real credentials were given to any AI tool.

@@ -8,7 +8,8 @@
   "scripts": {
     "dev": "concurrently -n server,client -c blue,green \"npm -w server run dev\" \"npm -w client run dev\"",
     "test": "npm -w server test",
-    "typecheck": "npm -w server run typecheck && npm -w client run typecheck"
+    "typecheck": "npm -w server run typecheck && npm -w client run typecheck",
+    "verify": "npm run typecheck && npm test && npm -w client run build"
   },
   "config": {
     "mongodbMemoryServer": {
